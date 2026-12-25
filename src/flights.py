@@ -3,7 +3,9 @@ import sys, os, numpy as np, glob, time
 from record import fly, load; from sim import Sim, NACT; from levels import level, CG_H; import levels
 D = '../data/'; OUT = D + 'fl/'
 def grid(nx=32, ny=16, dx=7.0, dy=6.6, z=0): i, j = np.meshgrid(np.arange(nx), np.arange(ny), indexing='ij'); p = np.stack([(i.ravel() - (nx - 1) / 2) * dx, (j.ravel() - (ny - 1) / 2) * dy, np.full(nx * ny, z)], 1).astype(float); return p
-G = grid(); ck = lambda run, g: f'{D}{run}/ck/{g:05d}.pt' if g else f'{D}{run}/last.pt'
+G = grid()
+def ck(run, g):   # network of generation g; the last one if g is 0 or the run stopped before g
+    p = f'{D}{run}/ck/{g:05d}.pt'; return p if g and os.path.exists(p) else f'{D}{run}/last.pt'
 F = {}
 WIDE = level('hover'); WIDE['bounds'] = (-400, 400, 400, 60)
 for g in (1, 10, 25, 40, 50, 60, 75, 90): F[f'hov_g{g}'] = dict(level=WIDE, ck=ck('v5_hover', g), n=512, off=(G, G), hz=60)

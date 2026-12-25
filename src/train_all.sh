@@ -8,7 +8,6 @@ t hover hover 400
 t ramp ramp 400 $(from hover) --std .45 &
 t park park 400 $(from hover) --std .45 &
 t form form 1200 $(from hover) --std .45 &
-# Gap and holes in two steps: first only fly through (12=0), then hanging in the air above the runway costs points, so they land.
-(t gap gap_fly 400 $(from hover) --std .45 --rc 12=0; t flip flip 600 $(from gap_fly) --std .45 & t gap gap 500 $(from gap_fly) --std .35 & wait) &
-(t show show_fly 500 $(from hover) --std .45 --rc 12=0; t show show 700 $(from show_fly) --std .36) &
+t show show 700 $(from hover) --std .45 &
+(t gap gap 600 $(from hover) --std .45; t flip flip 600 $(from gap) --std .45) &   # the kickflip needs the roll that the gap teaches
 wait

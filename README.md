@@ -107,17 +107,24 @@ Train everything:
 zsh train_all.sh v5
 ```
 
-Hovering comes first. The other tasks continue from that network in parallel, and the kickflip continues from the gap. One run with seed 1 gave:
+Hovering comes first. The other tasks continue from that network in parallel, and the kickflip continues from the gap. It takes about 8 minutes on an Apple M5 Max. One run with seed 1 gave:
 
 | Task | Generations from zero | Cars that finish |
 |---|---|---|
 | Hover | 101 | 99.8 % |
 | Wall ride | 175 | 99.4 % |
 | Parallel parking | 228 | 99.5 % |
+| Gap | 522 | 99.4 % |
+| Kickflip | 644 | 99.6 % |
+| Holes | 801 | 0.0 % |
 
-The last column is the average of the last ten generations, with the random noise used for exploration switched on. The gap, the kickflip and the holes take longer, because they learn in two steps.
+The last column is the average of the last ten generations, with the random noise used for exploration switched on. The kickflip also counts the gap, because it starts from that network.
+
+The holes are not solved by this short recipe: the cars fly through all three walls, then crash instead of landing. The network in the film got there through several more rounds of reward changes.
 
 Training depends on luck. With other seeds the same settings can get stuck: hovering worked with two of three seeds, and parking with one of three. If a task stops improving, try another `--seed`.
+
+The seventh level, `form`, flies the 512 cars into the word at the end of the film. Its log always says 0 %, because the goal is to hold a position until the time runs out.
 
 ## Rendering a flight
 

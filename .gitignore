@@ -1,0 +1,13 @@
+# rebuilt by the scripts, or too big for a repository
+/out
+/data
+/assets
+/audio/lines/*.wav
+/audio/voice
+*.log
+*.dylib
+*.blend1
+# environment
+/.venv
+__pycache__/
+.DS_Store

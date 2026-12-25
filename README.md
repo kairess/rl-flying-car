@@ -2,11 +2,13 @@
 
 **A flying car that learns to fly with reinforcement learning, in a 3D physics simulation.**
 
+▶ **[Watch the film on YouTube](https://youtu.be/Pz_BUPuCO60)** (5 min, in Korean)
+
 The car has ten cold-gas nozzles and no wings, and nobody shows it how to fly. It earns points for getting closer to the goal and loses them for hitting things, and 512 copies of it try at the same time.
 
-This repository holds the whole project: the physics simulator (C++), the PPO trainer (PyTorch), the 3D scenes (Blender, by script) and the edit of a five-minute film about it (Python).
+This repository holds the whole project: the physics simulator (C++), the PPO trainer (PyTorch), the 3D scenes (Blender, by script) and the edit of the film (Python).
 
-<p align="center"><img src="docs/media/hero.gif" width="720" alt="The car rolls onto its side and flies through a 1.72 m gap between two buildings"></p>
+<p align="center"><a href="https://youtu.be/Pz_BUPuCO60"><img src="docs/media/hero.gif" width="720" alt="The car rolls onto its side and flies through a 1.72 m gap between two buildings"></a></p>
 <p align="center"><em>The car is 2.00 m wide. The gap is 1.72 m.</em></p>
 
 > This is an independent fan project, not affiliated with or endorsed by Tesla. It was inspired by the public demonstration of the next-generation Roadster. Every picture is rendered from a model built in code, and none of the footage shows a real car.
@@ -163,7 +165,7 @@ The film is in Korean. The shop signs in the street are reinforcement-learning j
 
 ## Not included
 
-- **The film, the rendered frames and the flight recordings.** They take up about 78 GB.
+- **The rendered frames and the flight recordings.** They take up about 78 GB. The film itself is [on YouTube](https://youtu.be/Pz_BUPuCO60).
 - **The trained networks.** The networks in the film went through several rounds of reward changes, each continuing from the one before. `train_all.sh` is a shorter recipe for the same tasks. `src/flights.py` lists the film's own runs, so rendering every shot needs replacements for them.
 - **The narration recordings.** The narrator is a synthetic copy of my own voice. The script and the word timings are here, the audio is not.
 
